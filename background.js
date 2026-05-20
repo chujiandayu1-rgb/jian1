@@ -18,6 +18,7 @@ importScripts(
   'background/paypal-account-store.js',
   'background/ip-proxy-provider-711proxy.js',
   'background/ip-proxy-core.js',
+  'background/checkout-link-extractor.js',
   'background/sub2api-api.js',
   'background/panel-bridge.js',
   'background/registration-email-state.js',

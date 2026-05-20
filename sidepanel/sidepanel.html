@@ -1280,6 +1280,76 @@
         </div>
       </div>
     </div>
+    <div id="checkout-link-section" class="data-card checkout-link-card">
+      <div class="section-mini-header">
+        <div class="section-mini-copy">
+          <span class="section-label">提链接</span>
+          <span id="checkout-link-summary" class="data-value">单节点生成订阅链接</span>
+        </div>
+        <div class="section-mini-actions">
+          <button id="btn-toggle-checkout-link-section" class="btn btn-ghost btn-xs" type="button"
+            aria-expanded="false" aria-controls="checkout-link-fold">展开</button>
+        </div>
+      </div>
+      <div id="checkout-link-fold" class="checkout-link-fold" style="display:none;">
+        <div class="data-row">
+          <span class="data-label">Session</span>
+          <div class="data-inline">
+            <span id="checkout-link-session-email" class="data-value mono">未读取</span>
+            <button id="btn-checkout-link-fetch-session" class="btn btn-outline btn-sm data-inline-btn" type="button">读取 Session</button>
+          </div>
+        </div>
+        <div class="data-row">
+          <span class="data-label">套餐</span>
+          <select id="select-checkout-link-plan" class="data-select">
+            <option value="chatgptplusplan">ChatGPT Plus</option>
+            <option value="chatgptteamplan">ChatGPT Team</option>
+          </select>
+        </div>
+        <div class="data-row">
+          <span class="data-label">链接形式</span>
+          <select id="select-checkout-link-ui-mode" class="data-select">
+            <option value="custom">短链接 (custom)</option>
+            <option value="hosted">长链接 (hosted)</option>
+          </select>
+        </div>
+        <div class="data-row">
+          <span class="data-label">计费区域</span>
+          <select id="select-checkout-link-region" class="data-select">
+            <option value="ID">印尼 / IDR</option>
+            <option value="DE">德国 / EUR</option>
+            <option value="JP">日本 / JPY</option>
+            <option value="US">美国 / USD</option>
+          </select>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Token</span>
+          <textarea id="input-checkout-link-token" class="data-textarea mono" rows="2"
+            placeholder="自动读取或手动粘贴 accessToken / session JSON"></textarea>
+        </div>
+        <div class="data-row">
+          <div class="data-inline">
+            <button id="btn-checkout-link-generate" class="btn btn-primary btn-sm" type="button">生成订阅链接</button>
+          </div>
+        </div>
+        <div class="data-row">
+          <span class="data-label">链接</span>
+          <textarea id="output-checkout-link" class="data-textarea mono" rows="2" readonly
+            placeholder="生成后的订阅链接"></textarea>
+        </div>
+        <div class="data-row">
+          <div class="data-inline">
+            <button id="btn-checkout-link-copy" class="btn btn-outline btn-sm data-inline-btn" type="button" disabled>复制链接</button>
+            <button id="btn-checkout-link-open" class="btn btn-outline btn-sm data-inline-btn" type="button" disabled>打开链接</button>
+            <button id="btn-checkout-link-clear" class="btn btn-ghost btn-sm data-inline-btn" type="button">清空</button>
+          </div>
+        </div>
+        <div id="checkout-link-status" class="ip-proxy-runtime-status state-idle" style="margin-top:4px;">
+          <span class="ip-proxy-runtime-dot" aria-hidden="true"></span>
+          <span id="checkout-link-status-text" class="ip-proxy-runtime-main">等待读取 ChatGPT session</span>
+        </div>
+      </div>
+    </div>
     <div id="phone-verification-section" class="data-card phone-verification-card">
       <div class="section-mini-header">
         <div class="section-mini-copy">
@@ -1785,6 +1855,7 @@
   <script src="contribution-mode.js"></script>
   <script src="ip-proxy-provider-711proxy.js"></script>
   <script src="ip-proxy-panel.js"></script>
+  <script src="checkout-link-panel.js"></script>
   <script src="account-records-manager.js"></script>
   <script src="sidepanel.js"></script>
 </body>

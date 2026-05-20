@@ -1105,6 +1105,24 @@
           return await getState();
         }
 
+        case 'CHECKOUT_LINK_FETCH_SESSION': {
+          if (typeof MultiPageCheckoutLinkExtractor === 'undefined' || !MultiPageCheckoutLinkExtractor?.resolveChatGptSession) {
+            throw new Error('提链接模块未加载。');
+          }
+          return await MultiPageCheckoutLinkExtractor.resolveChatGptSession({
+            senderTabId: sender?.tab?.id || null,
+          });
+        }
+
+        case 'CHECKOUT_LINK_CREATE': {
+          if (typeof MultiPageCheckoutLinkExtractor === 'undefined' || !MultiPageCheckoutLinkExtractor?.createCheckoutLink) {
+            throw new Error('提链接模块未加载。');
+          }
+          const raw = String(message.payload?.raw || '').trim();
+          const options = message.payload?.options || {};
+          return await MultiPageCheckoutLinkExtractor.createCheckoutLink(raw, options);
+        }
+
         case 'RESET': {
           clearStopRequest();
           await clearAutoRunTimerAlarm();
